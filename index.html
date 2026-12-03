@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PAY ILHAM — Premium Digital Payment</title>
+
+    <!-- Favicon Resmi PAY ILHAM -->
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js untuk Background 3D Bergerak -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#030805',
+                            900: '#07140d',
+                            850: '#0b1f14',
+                            800: '#0f2b1c',
+                            700: '#163d28',
+                            600: '#1e5236',
+                            500: '#276b47',
+                            400: '#358c5e',
+                            300: '#52ab7c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ======================================================================
+           1. BASE THEME & GLASSMORPHISM (DARK FOREST GREEN)
+           ====================================================================== */
+        :root {
+            --bg-deep: #040b07;
+            --bg-card: rgba(11, 28, 19, 0.72);
+            --border-elegant: rgba(66, 153, 105, 0.3);
+            --border-hover: rgba(88, 184, 131, 0.68);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            color: #f3f7f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* 3D Canvas & Ambient Gradient */
+        #bg-3d-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ambient-gradient {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(22, 69, 44, 0.36) 0%, transparent 45%),
+                radial-gradient(circle at 82% 76%, rgba(16, 54, 34, 0.42) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(3, 8, 5, 0.32) 0%, rgba(3, 8, 5, 0.88) 100%);
+            animation: ambientPulse 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientPulse {
+            0% { opacity: 0.88; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.03); }
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-elegant);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+        }
+
+        /* ======================================================================
+           2. LOGO RESMI & GAMBAR QRIS ASLI (TAJAM, UTUH, TANPA BLUR)
+           ====================================================================== */
+        .logo-pay-ilham {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s ease;
+        }
+
+        .logo-frame-intro {
+            width: 118px;
+            height: 118px;
+            padding: 8px;
+            border-radius: 20px;
+            background: rgba(11, 31, 20, 0.85);
+            border: 1px solid rgba(82, 171, 124, 0.35);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+        }
+
+        .logo-frame-header {
+            width: 44px;
+            height: 44px;
+            padding: 3px;
+            border-radius: 12px;
+            background: rgba(11, 31, 20, 0.9);
+            border: 1px solid rgba(82, 171, 124, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo-frame-home {
+            width: 104px;
+            height: 104px;
+            padding: 8px;
+            border-radius: 18px;
+            background: rgba(11, 31, 20, 0.85);
+            border: 1px solid rgba(82, 171, 124, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo-frame-footer {
+            width: 52px;
+            height: 52px;
+            padding: 4px;
+            border-radius: 14px;
+            background: rgba(11, 31, 20, 0.9);
+            border: 1px solid rgba(82, 171, 124, 0.35);
+            flex-shrink: 0;
+        }
+
+        /* Gambar QRIS Asli: Tanpa Blur, Tanpa Opacity, Tanpa Scale Pecah */
+        .qris-raw-container {
+            background-color: #ffffff;
+            padding: 18px;
+            border-radius: 16px;
+            border: 2px solid rgba(53, 140, 94, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .qris-raw-image {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        /* ======================================================================
+           3. GRID LAYOUT SISTEM (KANAN - KIRI KONSISTEN & SAMA TINGGI)
+           ====================================================================== */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .saluran-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .home-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        @media (min-width: 1024px) {
+            .home-info-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .payment-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .saluran-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .home-info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+
+        /* Fallback otomatis 1 kolom jika lebar layar sangat sempit (< 340px) */
+        @media (max-width: 340px) {
+            .payment-grid,
+            .saluran-grid,
+            .home-info-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+        }
+
+        /* Kartu Sama Tinggi & Interaktif */
+        .equal-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equal-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.85), 0 0 20px rgba(38, 115, 73, 0.25);
+        }
+
+        /* ======================================================================
+           4. INTRO, NAVIGATION, BUTTONS & ANIMATIONS
+           ====================================================================== */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatGentle 4.2s ease-in-out infinite;
+        }
+
+        @keyframes fadeUpSmooth {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUpSmooth 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #0d2618 0%, #030906 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        }
+
+        #intro-screen.intro-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-track {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #1b5435, #47a874);
+            border-radius: 999px;
+            transition: width 0.28s ease;
+        }
+
+        /* Halaman Terpisah (SPA View) */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+        }
+
+        .page-view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tombol Premium Dark Green */
+        .btn-forest {
+            background: linear-gradient(135deg, #1e613e 0%, #123d26 100%);
+            border: 1px solid rgba(82, 171, 124, 0.45);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.65);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .btn-forest:hover {
+            background: linear-gradient(135deg, #27784d 0%, #174d30 100%);
+            border-color: rgba(111, 201, 152, 0.75);
+            transform: translateY(-2px);
+        }
+
+        .btn-forest:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline-forest {
+            background: rgba(15, 43, 28, 0.5);
+            border: 1px solid rgba(82, 171, 124, 0.35);
+            color: #eef7f2;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline-forest:hover {
+            background: rgba(30, 97, 62, 0.5);
+            border-color: rgba(111, 201, 152, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-forest:active {
+            transform: scale(0.97);
+        }
+
+        /* Navigasi Aktif */
+        .nav-desktop-btn.active {
+            background: rgba(34, 99, 64, 0.45);
+            border-color: rgba(82, 171, 124, 0.55);
+            color: #ffffff;
+        }
+
+        .nav-mobile-btn.active {
+            color: #6bc494;
+        }
+
+        .nav-mobile-btn.active .nav-mobile-pill {
+            background: rgba(34, 99, 64, 0.48);
+            border-color: rgba(82, 171, 124, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Garis Hijau Bergerak pada Footer */
+        .animated-green-line {
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent 0%, #1c5436 25%, #48a874 50%, #1c5436 75%, transparent 100%);
+            background-size: 200% 100%;
+            animation: lineFlow 4s linear infinite;
+        }
+
+        @keyframes lineFlow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Status Dot */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #3da36d;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid #3da36d;
+            animation: statusPulse 2.2s infinite ease-out;
+        }
+
+        @keyframes statusPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+
+        /* Modal Popup */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(2, 6, 4, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            transform: scale(0.94) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 92vh;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        .modal-backdrop.open .modal-card {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Toast Notification */
+        #toast-box {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(-130%);
+            z-index: 10001;
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+            width: max-content;
+            max-width: 92vw;
+        }
+
+        #toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-600 selection:text-white">
+
+    <!-- Background 3D & Partikel -->
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="ambient-gradient"></div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast-box" role="status" aria-live="polite">
+        <div class="glass-panel px-4 py-3 rounded-2xl flex items-center gap-3 border border-forest-400/55 shadow-2xl">
+            <div class="w-8 h-8 rounded-full bg-forest-700/80 border border-forest-400/40 flex items-center justify-center text-forest-300 shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-xs font-bold tracking-wider uppercase text-white">BERHASIL MENYALIN NOMOR</p>
+                <p id="toast-sub" class="text-[11px] text-forest-300 mt-0.5">Nomor DANA siap digunakan</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         INTRO SCREEN
+         ====================================================================== -->
+    <section id="intro-screen" aria-label="Intro PAY ILHAM">
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center text-center">
+            <div class="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/85 border border-forest-500/35 text-[11px] font-semibold tracking-widest uppercase text-forest-300 animate-fade-up">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-forest-300"></i>
+                <span>OFFICIAL PAYMENT GATEWAY</span>
+            </div>
+
+            <!-- Logo Resmi PAY ILHAM di Intro -->
+            <div class="logo-frame-intro mb-5 animate-fade-up animate-float">
+                <img
+                    src="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg"
+                    alt="Logo PAY ILHAM"
+                    class="logo-pay-ilham"
+                    onerror="handleLogoError(this)"
+                >
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2 animate-fade-up">
+                WELCOME TO PAY ILHAM
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-forest-300 mb-6 animate-fade-up">
+                SECURE • FAST • EASY PAYMENT
+            </p>
+
+            <!-- Loading Bar -->
+            <div class="flex flex-col items-center gap-2 mb-6 w-full animate-fade-up">
+                <div class="loading-track">
+                    <div id="intro-progress" class="loading-fill"></div>
+                </div>
+                <span id="intro-status-text" class="text-[11px] font-semibold tracking-wider uppercase text-forest-300/85">
+                    MEMUAT SISTEM...
+                </span>
+            </div>
+
+            <button
+                id="btn-masuk-sekarang"
+                type="button"
+                class="btn-forest w-full sm:w-auto px-8 py-4 rounded-xl font-display font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2.5"
+            >
+                <span>MASUK SEKARANG</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN APPLICATION WRAPPER
+         ====================================================================== -->
+    <div id="main-app" class="relative z-10 min-h-screen flex flex-col justify-between pb-24 md:pb-0">
+
+        <!-- HEADER & DESKTOP NAVIGATION -->
+        <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0 rounded-none">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <!-- Logo & Nama di Header -->
+                <button type="button" onclick="switchPage('home')" class="flex items-center gap-3 text-left focus:outline-none">
+                    <div class="logo-frame-header">
+                        <img
+                            src="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg"
+                            alt="Logo PAY ILHAM"
+                            class="logo-pay-ilham"
+                            onerror="handleLogoError(this)"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-sm sm:text-lg tracking-wide text-white block leading-none">
+                            PAY ILHAM
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-forest-300 mt-1 block">
+                            DIGITAL PAYMENT
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Navigasi Atas Desktop -->
+                <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigasi Desktop">
+                    <button type="button" data-page="home" onclick="switchPage('home')" class="nav-desktop-btn active px-4 py-2 rounded-xl border border-transparent text-xs font-bold tracking-wider uppercase text-gray-300 hover:text-white flex items-center gap-2 transition-all cursor-pointer">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>HOME</span>
+                    </button>
+                    <button type="button" data-page="payment" onclick="switchPage('payment')" class="nav-desktop-btn px-4 py-2 rounded-xl border border-transparent text-xs font-bold tracking-wider uppercase text-gray-300 hover:text-white flex items-center gap-2 transition-all cursor-pointer">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                        <span>PAYMENT</span>
+                    </button>
+                    <button type="button" data-page="saluran" onclick="switchPage('saluran')" class="nav-desktop-btn px-4 py-2 rounded-xl border border-transparent text-xs font-bold tracking-wider uppercase text-gray-300 hover:text-white flex items-center gap-2 transition-all cursor-pointer">
+                        <i data-lucide="radio" class="w-4 h-4"></i>
+                        <span>SALURAN</span>
+                    </button>
+                    <button type="button" data-page="about" onclick="switchPage('about')" class="nav-desktop-btn px-4 py-2 rounded-xl border border-transparent text-xs font-bold tracking-wider uppercase text-gray-300 hover:text-white flex items-center gap-2 transition-all cursor-pointer">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        <span>ABOUT</span>
+                    </button>
+                </nav>
+
+                <!-- Badge Status ONLINE -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-900/90 border border-forest-500/35 shrink-0">
+                    <span class="status-dot"></span>
+                    <span class="text-[11px] font-bold tracking-wider uppercase text-forest-300">ONLINE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================================================================
+             HALAMAN TERPISAH (HOME, PAYMENT, SALURAN, ABOUT)
+             ================================================================== -->
+        <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+
+            <!-- 1. HALAMAN HOME -->
+            <section id="page-home" class="page-view active" aria-labelledby="title-home">
+                <div class="glass-panel rounded-3xl p-5 sm:p-9 mb-5">
+                    <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-center sm:text-left">
+                        <!-- Logo Resmi PAY ILHAM di Home -->
+                        <div class="logo-frame-home animate-float">
+                            <img
+                                src="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg"
+                                alt="Logo PAY ILHAM"
+                                class="logo-pay-ilham"
+                                onerror="handleLogoError(this)"
+                            >
+                        </div>
+
+                        <div class="flex-grow min-w-0">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-800/85 border border-forest-500/35 mb-2.5">
+                                <span class="status-dot"></span>
+                                <span class="text-[11px] font-bold tracking-wider uppercase text-forest-300">STATUS ONLINE</span>
+                            </div>
+
+                            <h1 id="title-home" class="font-display text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                                SELAMAT DATANG DI PAY ILHAM
+                            </h1>
+
+                            <p class="text-xs sm:text-sm text-gray-300 mb-5 leading-relaxed">
+                                Pilih metode pembayaran yang tersedia.
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                                <button type="button" onclick="switchPage('payment')" class="btn-forest px-5 py-3 rounded-xl font-display font-bold text-xs tracking-wider uppercase flex items-center gap-2">
+                                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                                    <span>MENU PAYMENT</span>
+                                </button>
+                                <button type="button" onclick="switchPage('saluran')" class="btn-outline-forest px-5 py-3 rounded-xl font-display font-bold text-xs tracking-wider uppercase flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-sm text-forest-300"></i>
+                                    <span>MENU SALURAN</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Informasi Kecil (2 Kolom Mobile, 4 Kolom Desktop) -->
+                <div class="home-info-grid">
+                    <div onclick="switchPage('payment')" class="glass-panel equal-card rounded-2xl p-4 cursor-pointer">
+                        <div class="w-10 h-10 p-1.5 rounded-full bg-white inline-flex items-center justify-center mb-3 w-fit shadow overflow-hidden shrink-0">
+                            <img
+                                src="https://i.ibb.co.com/C3YqmTsp/images.jpg"
+                                alt="Logo DANA"
+                                class="w-full h-full object-contain rounded-full"
+                                onerror="this.src='https://placehold.co/90x90/ffffff/118EEA?text=DANA'"
+                            >
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-forest-300">E-Wallet</p>
+                            <h2 class="font-display font-bold text-xs sm:text-sm text-white mt-0.5">DANA</h2>
+                        </div>
+                    </div>
+
+                    <div onclick="switchPage('payment')" class="glass-panel equal-card rounded-2xl p-4 cursor-pointer">
+                        <div class="w-10 h-10 p-1.5 rounded-full bg-white inline-flex items-center justify-center mb-3 w-fit shadow overflow-hidden shrink-0">
+                            <img
+                                src="https://i.ibb.co.com/FqfyMkrx/8820137.png"
+                                alt="Logo QRIS"
+                                class="w-full h-full object-contain rounded-full"
+                                onerror="this.src='https://placehold.co/90x90/ffffff/000000?text=QRIS'"
+                            >
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-forest-300">Scan QR</p>
+                            <h2 class="font-display font-bold text-xs sm:text-sm text-white mt-0.5">QRIS</h2>
+                        </div>
+                    </div>
+
+                    <div onclick="switchPage('saluran')" class="glass-panel equal-card rounded-2xl p-4 cursor-pointer">
+                        <div class="w-9 h-9 rounded-xl bg-forest-800/90 border border-forest-500/35 flex items-center justify-center mb-3 overflow-hidden">
+                            <img
+                                src="https://i.ibb.co.com/cSY6NLJ8/pngtree-whatsapp-social-media-icon-design-template-vector-png-image-3654888.jpg"
+                                alt="Logo WhatsApp"
+                                class="w-full h-full object-contain rounded-lg"
+                                onerror="this.src='https://placehold.co/48x48/1f6e43/ffffff?text=WA'"
+                            >
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-forest-300">Official</p>
+                            <h2 class="font-display font-bold text-xs sm:text-sm text-white mt-0.5">Saluran WhatsApp</h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. HALAMAN PAYMENT (GRID KIRI-KANAN: DANA & QRIS SAMA UKURAN & TINGGI) -->
+            <section id="page-payment" class="page-view" aria-labelledby="title-payment">
+                <div class="mb-5">
+                    <span class="text-[11px] font-bold tracking-widest uppercase text-forest-300 block mb-1">METODE PEMBAYARAN</span>
+                    <h1 id="title-payment" class="font-display text-xl sm:text-3xl font-extrabold text-white">
+                        PAYMENT PAY ILHAM
+                    </h1>
+                </div>
+
+                <div class="payment-grid">
+                    <!-- KARTU KIRI: DANA -->
+                    <div onclick="openDanaModal()" class="glass-panel equal-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 p-1.5 rounded-full bg-white flex items-center justify-center shadow overflow-hidden shrink-0">
+                                    <img
+                                        src="https://i.ibb.co.com/C3YqmTsp/images.jpg"
+                                        alt="Logo Resmi DANA"
+                                        class="w-full h-full object-contain rounded-full"
+                                        onerror="this.src='https://placehold.co/110x110/ffffff/118EEA?text=DANA'"
+                                    >
+                                </div>
+                                <i data-lucide="wallet" class="w-4 h-4 sm:w-5 sm:h-5 text-forest-300 shrink-0"></i>
+                            </div>
+
+                            <h2 class="font-display text-base sm:text-xl font-extrabold text-white mb-1.5">
+                                DANA
+                            </h2>
+                            <p class="text-[11px] sm:text-sm text-gray-300 leading-snug mb-5">
+                                Pembayaran via dompet digital DANA resmi.
+                            </p>
+                        </div>
+
+                        <button type="button" class="btn-forest w-full py-2.5 sm:py-3 px-3 rounded-xl font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
+                            <span>LIHAT DETAIL</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- KARTU KANAN: QRIS -->
+                    <div onclick="openQrisModal()" class="glass-panel equal-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 p-1.5 rounded-full bg-white flex items-center justify-center shadow overflow-hidden shrink-0">
+                                    <img
+                                        src="https://i.ibb.co.com/FqfyMkrx/8820137.png"
+                                        alt="Logo Resmi QRIS"
+                                        class="w-full h-full object-contain rounded-full"
+                                        onerror="this.src='https://placehold.co/110x110/ffffff/000000?text=QRIS'"
+                                    >
+                                </div>
+                                <i data-lucide="qr-code" class="w-4 h-4 sm:w-5 sm:h-5 text-forest-300 shrink-0"></i>
+                            </div>
+
+                            <h2 class="font-display text-base sm:text-xl font-extrabold text-white mb-1.5">
+                                QRIS
+                            </h2>
+                            <p class="text-[11px] sm:text-sm text-gray-300 leading-snug mb-5">
+                                Scan QRIS semua aplikasi bank dan e-wallet.
+                            </p>
+                        </div>
+
+                        <button type="button" class="btn-forest w-full py-2.5 sm:py-3 px-3 rounded-xl font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
+                            <span>LIHAT DETAIL</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HALAMAN SALURAN WHATSAPP (GRID KIRI-KANAN) -->
+            <section id="page-saluran" class="page-view" aria-labelledby="title-saluran">
+                <div class="mb-5">
+                    <span class="text-[11px] font-bold tracking-widest uppercase text-forest-300 block mb-1">WHATSAPP OFFICIAL</span>
+                    <h1 id="title-saluran" class="font-display text-xl sm:text-3xl font-extrabold text-white">
+                        SALURAN RESMI ILHAM
+                    </h1>
+                </div>
+
+                <div class="saluran-grid">
+                    <!-- KARTU KIRI: ILHAM PROOF & STOCK -->
+                    <div class="glass-panel equal-card rounded-2xl sm:rounded-3xl p-4 sm:p-7">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-forest-800/90 border border-forest-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img
+                                        src="https://i.ibb.co.com/cSY6NLJ8/pngtree-whatsapp-social-media-icon-design-template-vector-png-image-3654888.jpg"
+                                        alt="Icon WhatsApp Resmi"
+                                        class="w-full h-full object-contain rounded-lg"
+                                        onerror="this.src='https://placehold.co/48x48/1f6e43/ffffff?text=WA'"
+                                    >
+                                </div>
+                                <i class="fa-brands fa-whatsapp text-lg sm:text-xl text-forest-300"></i>
+                            </div>
+
+                            <h2 class="font-display text-sm sm:text-xl font-extrabold text-white mb-1.5">
+                                ILHAM PROOF & STOCK
+                            </h2>
+                            <p class="text-[11px] sm:text-sm text-gray-300 leading-snug mb-5">
+                                Ikuti saluran Ilham Proof & Stock untuk mendapatkan informasi terbaru.
+                            </p>
+                        </div>
+
+                        <a
+                            href="https://whatsapp.com/channel/0029Vb70KJ51dAw5gdnQd327"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-forest w-full py-2.5 sm:py-3.5 px-3 rounded-xl font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-1.5"
+                        >
+                            <i class="fa-brands fa-whatsapp text-xs sm:text-sm"></i>
+                            <span>IKUTI SALURAN</span>
+                        </a>
+                    </div>
+
+                    <!-- KARTU KANAN: TESTI TRX ILHAM -->
+                    <div class="glass-panel equal-card rounded-2xl sm:rounded-3xl p-4 sm:p-7">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-forest-800/90 border border-forest-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img
+                                        src="https://i.ibb.co.com/cSY6NLJ8/pngtree-whatsapp-social-media-icon-design-template-vector-png-image-3654888.jpg"
+                                        alt="Icon WhatsApp Resmi"
+                                        class="w-full h-full object-contain rounded-lg"
+                                        onerror="this.src='https://placehold.co/48x48/1f6e43/ffffff?text=WA'"
+                                    >
+                                </div>
+                                <i class="fa-brands fa-whatsapp text-lg sm:text-xl text-forest-300"></i>
+                            </div>
+
+                            <h2 class="font-display text-sm sm:text-xl font-extrabold text-white mb-1.5">
+                                TESTI TRX ILHAM
+                            </h2>
+                            <p class="text-[11px] sm:text-sm text-gray-300 leading-snug mb-5">
+                                Lihat testimoni transaksi dan update terbaru melalui saluran WhatsApp.
+                            </p>
+                        </div>
+
+                        <a
+                            href="https://whatsapp.com/channel/0029VbCwefh6GcG5RCJarv0d"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-forest w-full py-2.5 sm:py-3.5 px-3 rounded-xl font-display font-bold text-[10px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-1.5"
+                        >
+                            <i class="fa-brands fa-whatsapp text-xs sm:text-sm"></i>
+                            <span>LIHAT TESTIMONI</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HALAMAN ABOUT -->
+            <section id="page-about" class="page-view" aria-labelledby="title-about">
+                <div class="glass-panel rounded-3xl p-6 sm:p-9">
+                    <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+                        <div class="logo-frame-home animate-float">
+                            <img
+                                src="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg"
+                                alt="Logo PAY ILHAM"
+                                class="logo-pay-ilham"
+                                onerror="handleLogoError(this)"
+                            >
+                        </div>
+
+                        <div class="flex-grow">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-forest-300 block mb-1">TENTANG KAMI</span>
+                            <h1 id="title-about" class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2.5">
+                                PAY ILHAM
+                            </h1>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Platform informasi pembayaran digital dengan tampilan sederhana, modern, dan mudah digunakan.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                                <div class="p-3.5 rounded-2xl bg-forest-900/75 border border-forest-500/25 flex items-center gap-3">
+                                    <i data-lucide="wallet" class="w-4 h-4 text-forest-300 shrink-0"></i>
+                                    <span class="text-xs font-semibold text-white">Metode pembayaran DANA</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-forest-900/75 border border-forest-500/25 flex items-center gap-3">
+                                    <i data-lucide="qr-code" class="w-4 h-4 text-forest-300 shrink-0"></i>
+                                    <span class="text-xs font-semibold text-white">Metode pembayaran QRIS</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-forest-900/75 border border-forest-500/25 flex items-center gap-3">
+                                    <i class="fa-brands fa-whatsapp text-sm text-forest-300 shrink-0"></i>
+                                    <span class="text-xs font-semibold text-white">Saluran WhatsApp resmi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================================================================
+             FOOTER
+             ================================================================== -->
+        <footer class="mt-auto relative z-20">
+            <div class="animated-green-line"></div>
+            <div class="glass-panel border-x-0 border-b-0 rounded-none py-7 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+                    <div class="logo-frame-footer mb-3">
+                        <img
+                            src="https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg"
+                            alt="Logo PAY ILHAM"
+                            class="logo-pay-ilham"
+                            onerror="handleLogoError(this)"
+                        >
+                    </div>
+                    <p class="font-display font-extrabold text-sm tracking-wider text-white">
+                        PAY ILHAM
+                    </p>
+                    <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-forest-300 mt-1">
+                        SECURE PAYMENT • FAST • EASY
+                    </p>
+                    <p class="text-xs text-gray-400 mt-3">
+                        © 2026 PAY ILHAM. ALL RIGHTS RESERVED.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ======================================================================
+         NAVIGASI BAWAH MOBILE (ANDROID & IPHONE)
+         ====================================================================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-panel border-x-0 border-b-0 rounded-none px-2 py-1.5" aria-label="Navigasi Bawah Mobile">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <button type="button" data-page="home" onclick="switchPage('home')" class="nav-mobile-btn active flex flex-col items-center justify-center py-1 text-gray-400 cursor-pointer">
+                <div class="nav-mobile-pill w-9 h-7 rounded-xl border border-transparent flex items-center justify-center mb-0.5 transition-all">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                </div>
+                <span class="text-[10px] font-bold tracking-wider uppercase">HOME</span>
+            </button>
+
+            <button type="button" data-page="payment" onclick="switchPage('payment')" class="nav-mobile-btn flex flex-col items-center justify-center py-1 text-gray-400 cursor-pointer">
+                <div class="nav-mobile-pill w-9 h-7 rounded-xl border border-transparent flex items-center justify-center mb-0.5 transition-all">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                </div>
+                <span class="text-[10px] font-bold tracking-wider uppercase">PAYMENT</span>
+            </button>
+
+            <button type="button" data-page="saluran" onclick="switchPage('saluran')" class="nav-mobile-btn flex flex-col items-center justify-center py-1 text-gray-400 cursor-pointer">
+                <div class="nav-mobile-pill w-9 h-7 rounded-xl border border-transparent flex items-center justify-center mb-0.5 transition-all">
+                    <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <span class="text-[10px] font-bold tracking-wider uppercase">SALURAN</span>
+            </button>
+
+            <button type="button" data-page="about" onclick="switchPage('about')" class="nav-mobile-btn flex flex-col items-center justify-center py-1 text-gray-400 cursor-pointer">
+                <div class="nav-mobile-pill w-9 h-7 rounded-xl border border-transparent flex items-center justify-center mb-0.5 transition-all">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                </div>
+                <span class="text-[10px] font-bold tracking-wider uppercase">ABOUT</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         MODAL DETAIL DANA
+         ====================================================================== -->
+    <div id="modal-dana" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-dana-title" onclick="closeOnBackdrop(event, 'modal-dana')">
+        <div class="modal-card glass-panel max-w-md rounded-3xl p-6 border border-forest-400/50 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-forest-600/30 mb-5">
+                <div class="w-12 h-12 p-1.5 rounded-full bg-white flex items-center justify-center shadow overflow-hidden shrink-0">
+                    <img
+                        src="https://i.ibb.co.com/C3YqmTsp/images.jpg"
+                        alt="Logo DANA Resmi"
+                        class="w-full h-full object-contain rounded-full"
+                        onerror="this.src='https://placehold.co/120x120/ffffff/118EEA?text=DANA'"
+                    >
+                </div>
+                <button type="button" onclick="closeModal('modal-dana')" aria-label="Tutup" class="w-9 h-9 rounded-xl bg-forest-900/90 border border-forest-500/30 flex items-center justify-center text-gray-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="text-center mb-5">
+                <span class="text-[11px] font-bold tracking-widest uppercase text-forest-300 block mb-1">METODE: DANA</span>
+                <h2 id="modal-dana-title" class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                    PEMBAYARAN DANA
+                </h2>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div class="p-4 rounded-2xl bg-forest-950/90 border border-forest-500/35 text-center">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-forest-300 block mb-1">NOMOR DANA</span>
+                    <p id="dana-number" class="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-white select-all">
+                        082315293634
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-forest-900/75 border border-forest-500/25 flex items-center justify-between">
+                    <span class="text-xs text-gray-400">Atas Nama</span>
+                    <span class="font-display font-bold text-sm text-white">Shof*****</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button id="btn-salin-nomor" type="button" onclick="copyDanaNumber()" class="btn-forest w-full py-3.5 px-4 rounded-xl font-display font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span id="btn-salin-label">SALIN NOMOR</span>
+                </button>
+                <button type="button" onclick="closeModal('modal-dana')" class="btn-outline-forest w-full py-3 px-4 rounded-xl font-display font-bold text-xs tracking-wider uppercase">
+                    TUTUP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL DETAIL QRIS ASLI (BESAR, TAJAM, DOWNLOAD & PERBESAR)
+         ====================================================================== -->
+    <div id="modal-qris" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-qris-title" onclick="closeOnBackdrop(event, 'modal-qris')">
+        <div class="modal-card glass-panel max-w-lg rounded-3xl p-5 sm:p-7 border border-forest-400/50 shadow-2xl">
+            <div class="flex items-center justify-between pb-3.5 border-b border-forest-600/30 mb-4">
+                <div class="w-12 h-12 p-1.5 rounded-full bg-white flex items-center justify-center shadow overflow-hidden shrink-0">
+                    <img
+                        src="https://i.ibb.co.com/FqfyMkrx/8820137.png"
+                        alt="Logo QRIS Resmi"
+                        class="w-full h-full object-contain rounded-full"
+                        onerror="this.src='https://placehold.co/120x120/ffffff/000000?text=QRIS'"
+                    >
+                </div>
+                <button type="button" onclick="closeModal('modal-qris')" aria-label="Tutup" class="w-9 h-9 rounded-xl bg-forest-900/90 border border-forest-500/30 flex items-center justify-center text-gray-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="text-center mb-4">
+                <h2 id="modal-qris-title" class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                    PEMBAYARAN QRIS
+                </h2>
+            </div>
+
+            <!-- Wadah QRIS Asli Putih & Tajam -->
+            <div class="qris-raw-container mb-5">
+                <img
+                    id="qris-main-img"
+                    src="https://i.ibb.co.com/hFS1grBT/IMG-20261203-WA0031.jpg"
+                    alt="QRIS Resmi PAY ILHAM"
+                    class="qris-raw-image"
+                    onerror="handleQrisError(this)"
+                >
+            </div>
+
+            <!-- Fallback Error QRIS jika gagal dimuat -->
+            <div id="qris-error-box" class="hidden mb-5 p-4 rounded-2xl bg-forest-950/90 border border-forest-500/40 text-center">
+                <p class="text-xs text-gray-200 mb-3">Gambar QRIS gagal dimuat secara langsung pada browser Anda.</p>
+                <a
+                    href="https://i.ibb.co.com/hFS1grBT/IMG-20261203-WA0031.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-forest inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase"
+                >
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>BUKA GAMBAR QRIS ASLI</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                <button id="btn-download-qris" type="button" onclick="downloadOriginalQris()" class="btn-forest py-3 px-3 rounded-xl font-display font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span id="btn-download-qris-label">DOWNLOAD QRIS</span>
+                </button>
+                <button type="button" onclick="openQrisZoom()" class="btn-outline-forest py-3 px-3 rounded-xl font-display font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <span>PERBESAR QRIS</span>
+                </button>
+            </div>
+
+            <button type="button" onclick="closeModal('modal-qris')" class="btn-outline-forest w-full py-3 px-4 rounded-xl font-display font-bold text-xs tracking-wider uppercase">
+                TUTUP
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL PERBESAR QRIS (FULLSCREEN PREVIEW)
+         ====================================================================== -->
+    <div id="modal-qris-zoom" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Perbesar QRIS" onclick="closeOnBackdrop(event, 'modal-qris-zoom')">
+        <div class="modal-card glass-panel max-w-xl rounded-3xl p-4 sm:p-6 border border-forest-400/50 shadow-2xl flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-3">
+                <span class="text-xs font-bold tracking-wider uppercase text-forest-300">QRIS RESOLUSI ASLI</span>
+                <button type="button" onclick="closeModal('modal-qris-zoom')" aria-label="Tutup Perbesar QRIS" class="w-9 h-9 rounded-xl bg-forest-900/90 border border-forest-500/30 flex items-center justify-center text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="qris-raw-container mb-4">
+                <img
+                    src="https://i.ibb.co.com/hFS1grBT/IMG-20261203-WA0031.jpg"
+                    alt="QRIS Asli PAY ILHAM"
+                    class="qris-raw-image"
+                    style="max-height: 68vh;"
+                >
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="downloadOriginalQris()" class="btn-forest py-3 px-4 rounded-xl font-display font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>DOWNLOAD QRIS</span>
+                </button>
+                <button type="button" onclick="closeModal('modal-qris-zoom')" class="btn-outline-forest py-3 px-4 rounded-xl font-display font-bold text-xs tracking-wider uppercase">
+                    TUTUP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT VANILLA
+         ====================================================================== -->
+    <script>
+        const LOGO_URL = 'https://i.ibb.co.com/7xvtmwcf/Screenshot-20261203-173755-Whats-App.jpg';
+        const QRIS_URL = 'https://i.ibb.co.com/hFS1grBT/IMG-20261203-WA0031.jpg';
+        const DANA_NUMBER = '082315293634';
+
+        lucide.createIcons();
+
+        // Fallback Logo jika gagal dimuat
+        function handleLogoError(imgEl) {
+            if (!imgEl.dataset.retried) {
+                imgEl.dataset.retried = 'true';
+                imgEl.src = LOGO_URL + '?v=' + Date.now();
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = 'https://placehold.co/180x180/0b1f14/52ab7c?text=PAY+ILHAM';
+            }
+        }
+
+        // Fallback QRIS jika gagal dimuat
+        function handleQrisError(imgEl) {
+            imgEl.style.display = 'none';
+            const errBox = document.getElementById('qris-error-box');
+            if (errBox) errBox.classList.remove('hidden');
+        }
+
+        // Intro Loading & Masuk ke Aplikasi
+        document.addEventListener('DOMContentLoaded', () => {
+            const bar = document.getElementById('intro-progress');
+            const statusText = document.getElementById('intro-status-text');
+            const enterBtn = document.getElementById('btn-masuk-sekarang');
+            const introEl = document.getElementById('intro-screen');
+
+            let val = 0;
+            const timer = setInterval(() => {
+                val += Math.floor(Math.random() * 24) + 16;
+                if (val >= 100) {
+                    val = 100;
+                    clearInterval(timer);
+                    if (statusText) statusText.textContent = 'SISTEM SIAP';
+                }
+                if (bar) bar.style.width = val + '%';
+            }, 130);
+
+            enterBtn.addEventListener('click', () => {
+                introEl.classList.add('intro-hidden');
+                switchPage('home');
+            });
+        });
+
+        // Navigasi Halaman Terpisah (SPA)
+        function switchPage(targetPage) {
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+
+            const activeEl = document.getElementById('page-' + targetPage);
+            if (activeEl) {
+                activeEl.style.display = 'block';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        activeEl.classList.add('active');
+                    });
+                });
+            }
+
+            document.querySelectorAll('[data-page]').forEach(btn => {
+                if (btn.getAttribute('data-page') === targetPage) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Kontrol Modal
+        function openDanaModal() {
+            const modal = document.getElementById('modal-dana');
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openQrisModal() {
+            const img = document.getElementById('qris-main-img');
+            const errBox = document.getElementById('qris-error-box');
+            if (img && errBox) {
+                img.style.display = 'block';
+                errBox.classList.add('hidden');
+                if (!img.complete || img.naturalWidth === 0) {
+                    img.src = QRIS_URL;
+                }
+            }
+            document.getElementById('modal-qris').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openQrisZoom() {
+            document.getElementById('modal-qris-zoom').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('open');
+            const anyOpen = document.querySelector('.modal-backdrop.open');
+            if (!anyOpen) document.body.style.overflow = '';
+        }
+
+        function closeOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) closeModal(modalId);
+        }
+
+        // Toast Notifikasi
+        let toastTimer;
+        function notifyToast(title, subtitle) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-sub').textContent = subtitle;
+            box.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+        }
+
+        // Salin Nomor DANA
+        function copyDanaNumber() {
+            const label = document.getElementById('btn-salin-label');
+            const done = () => {
+                notifyToast('BERHASIL MENYALIN NOMOR', 'Nomor DANA 082315293634 tersalin');
+                if (label) {
+                    label.textContent = 'NOMOR TERSALIN';
+                    setTimeout(() => (label.textContent = 'SALIN NOMOR'), 2000);
+                }
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(DANA_NUMBER).then(done).catch(() => fallbackCopy(DANA_NUMBER, done));
+            } else {
+                fallbackCopy(DANA_NUMBER, done);
+            }
+        }
+
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                if (cb) cb();
+            } catch (e) {
+                notifyToast('SALIN MANUAL', text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Download QRIS Asli (Blob Fetch + Fallback)
+        async function downloadOriginalQris() {
+            const label = document.getElementById('btn-download-qris-label');
+            if (label) label.textContent = 'MENGUNDUH...';
+
+            try {
+                const res = await fetch(QRIS_URL, { mode: 'cors', cache: 'no-store' });
+                if (!res.ok) throw new Error('Fetch gagal');
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'PAY-ILHAM-QRIS.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                notifyToast('BERHASIL MENGUNDUH', 'Tersimpan sebagai PAY-ILHAM-QRIS.jpg');
+            } catch (err) {
+                const a = document.createElement('a');
+                a.href = QRIS_URL;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.download = 'PAY-ILHAM-QRIS.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                notifyToast('BUKA QRIS ASLI', 'Simpan gambar QRIS dari tab yang terbuka');
+            } finally {
+                if (label) label.textContent = 'DOWNLOAD QRIS';
+            }
+        }
+
+        // Background 3D & Partikel Melayang (Three.js)
+        window.addEventListener('load', () => {
+            const canvas = document.getElementById('bg-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 26;
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: 'low-power'
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+
+            const group = new THREE.Group();
+            scene.add(group);
+
+            const wire1 = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(10, 1),
+                new THREE.MeshBasicMaterial({ color: 0x266b46, wireframe: true, transparent: true, opacity: 0.14 })
+            );
+            const wire2 = new THREE.Mesh(
+                new THREE.OctahedronGeometry(6, 0),
+                new THREE.MeshBasicMaterial({ color: 0x3b8c60, wireframe: true, transparent: true, opacity: 0.12 })
+            );
+            group.add(wire1, wire2);
+
+            const count = window.innerWidth < 768 ? 50 : 90;
+            const pGeo = new THREE.BufferGeometry();
+            const pos = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i += 3) {
+                pos[i] = (Math.random() - 0.5) * 60;
+                pos[i + 1] = (Math.random() - 0.5) * 50;
+                pos[i + 2] = (Math.random() - 0.5) * 30;
+            }
+            pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+
+            const particles = new THREE.Points(
+                pGeo,
+                new THREE.PointsMaterial({ color: 0x4ba374, size: 0.24, transparent: true, opacity: 0.55 })
+            );
+            scene.add(particles);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            let mx = 0, my = 0;
+            document.addEventListener('mousemove', (e) => {
+                mx = (e.clientX / window.innerWidth - 0.5) * 0.35;
+                my = (e.clientY / window.innerHeight - 0.5) * 0.35;
+            });
+
+            const clock = new THREE.Clock();
+            function loop() {
+                requestAnimationFrame(loop);
+                const t = clock.getElapsedTime();
+                wire1.rotation.y = t * 0.08;
+                wire1.rotation.x = t * 0.04;
+                wire2.rotation.y = -t * 0.12;
+                particles.rotation.y = t * 0.03;
+                particles.position.y = Math.sin(t * 0.4) * 0.7;
+                group.rotation.y += (mx - group.rotation.y) * 0.03;
+                group.rotation.x += (my - group.rotation.x) * 0.03;
+                renderer.render(scene, camera);
+            }
+            loop();
+        });
+    </script>
+</body>
+</html>S</span>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('tentang')" class="w-full bg-obsidian-950 hover:bg-obsidian-900 border border-obsidian-800 rounded-2xl p-4 flex items-center justify-between text-left transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-crimson-500"></i>
+                            <div>
+                                <span class="text-sm font-bold text-white block">Tentang Kami</span>
+                                <span class="text-[11px] text-zinc-400">Profil studio layanan website</span>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('kontak')" class="w-full bg-obsidian-950 hover:bg-obsidian-900 border border-obsidian-800 rounded-2xl p-4 flex items-center justify-between text-left transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="message-square" class="w-5 h-5 text-crimson-500"></i>
+                            <div>
+                                <span class="text-sm font-bold text-white block">Kontak Bantuan</span>
+                                <span class="text-[11px] text-zinc-400">Kirim pertanyaan ke tim kami</span>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('admin')" class="w-full bg-obsidian-950 hover:bg-obsidian-900 border border-obsidian-800 rounded-2xl p-4 flex items-center justify-between text-left transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="lock" class="w-5 h-5 text-crimson-500"></i>
+                            <div>
+                                <span class="text-sm font-bold text-white block">Login Dashboard Admin</span>
+                                <span class="text-[11px] text-zinc-400">Khusus pengelola sistem</span>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             HALAMAN 12: DASHBOARD ADMIN TERPROTEKSI (LOGIN + CRUD PRODUK & ORDER)
+        ================================================================== -->
+        <section id="page-admin" class="page-view space-y-6">
+            <!-- Form Login Admin (Tampil jika belum login) -->
+            <div id="admin-login-box" class="max-w-md mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-obsidian-700 space-y-5">
+                <div class="text-center space-y-2">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-600 text-white flex items-center justify-center mx-auto">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h1 class="font-display font-extrabold text-xl text-white">Autentikasi Admin</h1>
+                    <p class="text-xs text-zinc-400">Area terbatas. Masukkan kredensial administrator untuk mengelola pesanan dan katalog.</p>
+                </div>
+
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1.5">Email Admin</label>
+                        <input type="email" id="admin-email" required placeholder="admin@jasawebsite.id" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-4 py-3 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1.5">Kata Sandi</label>
+                        <input type="password" id="admin-password" required placeholder="••••••••••••" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-4 py-3 text-sm text-white">
+                    </div>
+                    <p id="admin-login-error" class="text-xs text-crimson-500 hidden">Email atau kata sandi admin tidak valid.</p>
+                    <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Masuk Dashboard Admin</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Konten Dashboard Admin (Tampil setelah autentikasi berhasil) -->
+            <div id="admin-dashboard-content" class="hidden space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-obsidian-800 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-crimson-500">Administrator Panel</span>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Dashboard Manajemen Sistem</h1>
+                    </div>
+                    <button type="button" onclick="logoutAdmin()" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-300 hover:text-crimson-500 inline-flex items-center gap-2 self-start">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>Keluar Admin</span>
+                    </button>
+                </div>
+
+                <!-- Statistik Order -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-panel rounded-2xl p-4">
+                        <span class="text-xs text-zinc-400 block">Total Pesanan</span>
+                        <span id="stat-total-orders" class="font-display font-extrabold text-2xl text-white mt-1 block">0</span>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <span class="text-xs text-zinc-400 block">Menunggu Konfirmasi</span>
+                        <span id="stat-pending-orders" class="font-display font-extrabold text-2xl text-crimson-500 mt-1 block">0</span>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <span class="text-xs text-zinc-400 block">Selesai / Dipublikasikan</span>
+                        <span id="stat-done-orders" class="font-display font-extrabold text-2xl text-white mt-1 block">0</span>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4">
+                        <span class="text-xs text-zinc-400 block">Total Estimasi Omzet</span>
+                        <span id="stat-revenue" class="font-display font-extrabold text-xl sm:text-2xl text-crimson-500 mt-1 block">Rp0</span>
+                    </div>
+                </div>
+
+                <!-- Tab Navigasi Admin -->
+                <div class="flex flex-wrap gap-2 border-b border-obsidian-800 pb-3">
+                    <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 text-white">Kelola Pesanan Pelanggan</button>
+                    <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-850 text-zinc-300 border border-obsidian-700">Kelola Katalog Produk</button>
+                    <button type="button" onclick="switchAdminTab('addons')" id="tab-btn-addons" class="px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-850 text-zinc-300 border border-obsidian-700">Layanan Tambahan</button>
+                </div>
+
+                <!-- Tab 1: Manajemen Pesanan -->
+                <div id="admin-tab-orders" class="space-y-4">
+                    <div id="admin-orders-list" class="space-y-4">
+                        <!-- Daftar seluruh pesanan dari database -->
+                    </div>
+                </div>
+
+                <!-- Tab 2: Manajemen Produk (Tambah, Edit Harga, Hapus) -->
+                <div id="admin-tab-products" class="hidden space-y-6">
+                    <form id="admin-add-product-form" class="glass-panel rounded-2xl p-5 border border-obsidian-700 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Nama Produk</label>
+                            <input type="text" id="new-prod-name" required placeholder="Contoh: Website Portofolio" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Harga (Rp)</label>
+                            <input type="number" id="new-prod-price" required min="1000" step="1000" placeholder="20000" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Kategori</label>
+                            <select id="new-prod-cat" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+                                <option value="bio">Bio & Link</option>
+                                <option value="bisnis">Bisnis & Toko</option>
+                                <option value="khusus">Khusus & Custom</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary py-2.5 px-4 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+                        </button>
+                    </form>
+
+                    <div id="admin-products-list" class="space-y-3">
+                        <!-- Daftar produk untuk edit harga / hapus -->
+                    </div>
+                </div>
+
+                <!-- Tab 3: Manajemen Layanan Tambahan -->
+                <div id="admin-tab-addons" class="hidden">
+                    <div class="glass-panel rounded-2xl p-6 max-w-lg space-y-4">
+                        <h3 class="font-bold text-base text-white">Pengaturan Tarif Layanan Tambahan</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 mb-1">Biaya Awal Domain Custom (Rp)</label>
+                            <input type="number" id="addon-domain-input" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 mb-1">Jasa Integrasi Payment Otomatis QRIS (Rp)</label>
+                            <input type="number" id="addon-payment-input" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <button type="button" onclick="saveAddonSettings()" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold text-white">
+                            Simpan Pengaturan Layanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER BERSIH (TANPA NOMOR ADMIN)
+    ====================================================================== -->
+    <footer class="bg-obsidian-950 border-t border-obsidian-800 py-10 px-4 sm:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-crimson-600 text-white flex items-center justify-center">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                </div>
+                <span class="font-display font-bold text-white">JASA PEMBUATAN WEBSITE LANDING PAGE</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <button type="button" onclick="navigateTo('beranda')" class="hover:text-white">Beranda</button>
+                <button type="button" onclick="navigateTo('produk')" class="hover:text-white">Produk</button>
+                <button type="button" onclick="navigateTo('cara-pemesanan')" class="hover:text-white">Cara Pemesanan</button>
+                <button type="button" onclick="navigateTo('tentang')" class="hover:text-white">Tentang Kami</button>
+                <button type="button" onclick="navigateTo('kontak')" class="hover:text-white">Kontak</button>
+            </div>
+            <p class="text-zinc-500">&copy; <span id="footer-year"></span> JASA WEBSITE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         FIREBASE & APPLICATION LOGIC (MODULE)
+    ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * ===================================================================
+         * 1. KONFIGURASI INTERNAL & NOMOR ADMIN TERSEMBUNYI
+         * (Nomor admin hanya tersimpan di konfigurasi kode, tidak ditampilkan di UI)
+         * ===================================================================
+         */
+        const INTERNAL_CONFIG = {
+            // Nomor WhatsApp Admin tujuan pengiriman order: 087769546032 -> format internasional 6287769546032
+            adminGatewayTarget: "6287769546032",
+            adminCredentials: {
+                email: "admin@jasawebsite.id",
+                pass: "AdminJasa2026!"
+            },
+            defaultAddons: {
+                domainCustom: 20000,
+                paymentOtomatis: 35000
+            },
+            defaultProducts: [
+                {
+                    id: "linktree",
+                    name: "Website Linktree",
+                    price: 10000,
+                    category: "bio",
+                    icon: "link",
+                    popular: true,
+                    shortDesc: "Kumpulkan seluruh tautan media sosial, grup WA, dan toko dalam satu halaman rapi.",
+                    features: ["Tombol link tak terbatas", "Profil & logo brand", "Animasi klik responsif", "Cocok untuk bio IG & TikTok"]
+                },
+                {
+                    id: "biolink",
+                    name: "Website Bio Link",
+                    price: 10000,
+                    category: "bio",
+                    icon: "user-check",
+                    popular: true,
+                    shortDesc: "Bio link modern dengan kartu sorotan produk dan tombol kontak cepat.",
+                    features: ["Kartu bio interaktif", "Ikon sosial media resmi", "Akses ringan & cepat", "Warna disesuaikan brand"]
+                },
+                {
+                    id: "profil",
+                    name: "Website Profil Pribadi",
+                    price: 15000,
+                    category: "bio",
+                    icon: "id-card",
+                    popular: false,
+                    shortDesc: "Identitas digital & portofolio profesional untuk kreator maupun pekerja lepas.",
+                    features: ["Bagian Tentang Saya", "Daftar keahlian & karya", "Tautan kontak langsung", "Tata letak bersih"]
+                },
+                {
+                    id: "bisnis",
+                    name: "Website Landing Page Bisnis",
+                    price: 20000,
+                    category: "bisnis",
+                    icon: "briefcase",
+                    popular: true,
+                    shortDesc: "Halaman penawaran jasa atau perusahaan dengan struktur persuasif siap konversi.",
+                    features: ["Hero section profesional", "Keunggulan & layanan", "Tombol CTA langsung", "Responsif semua layar"]
+                },
+                {
+                    id: "store",
+                    name: "Website Store",
+                    price: 25000,
+                    category: "bisnis",
+                    icon: "shopping-bag",
+                    popular: true,
+                    shortDesc: "Etalase toko online modern dengan katalog barang dan order cepat ke WhatsApp.",
+                    features: ["Grid produk 2 kolom HP", "Rincian harga & deskripsi", "Integrasi grup WA reseller", "Tampilan seperti aplikasi"]
+                },
+                {
+                    id: "payment",
+                    name: "Website Payment",
+                    price: 30000,
+                    category: "bisnis",
+                    icon: "credit-card",
+                    popular: false,
+                    shortDesc: "Halaman pembayaran khusus untuk transfer, e-wallet, maupun integrasi QRIS.",
+                    features: ["Salin nomor tujuan bayar", "Siap integrasi API QRIS", "Panduan konfirmasi transaksi", "Tampilan terpercaya"]
+                },
+                {
+                    id: "undangan",
+                    name: "Website Undangan Digital",
+                    price: 20000,
+                    category: "khusus",
+                    icon: "mail-open",
+                    popular: false,
+                    shortDesc: "Undangan acara digital elegan lengkap dengan hitung mundur dan informasi lokasi.",
+                    features: ["Countdown waktu acara", "Tautan Google Maps", "Galeri & detail acara", "Konfirmasi kehadiran"]
+                },
+                {
+                    id: "jualan",
+                    name: "Website Jualan Digital",
+                    price: 25000,
+                    category: "bisnis",
+                    icon: "smartphone",
+                    popular: false,
+                    shortDesc: "Dirancang khusus untuk penjualan produk digital, voucher, aplikasi, dan jasa.",
+                    features: ["Daftar paket digital", "Penjelasan fitur produk", "Order kilat ke admin", "Dukungan add-on QRIS"]
+                },
+                {
+                    id: "katalog",
+                    name: "Website Katalog Produk",
+                    price: 20000,
+                    category: "bisnis",
+                    icon: "book-open",
+                    popular: false,
+                    shortDesc: "Tampilkan seluruh daftar menu atau barang usaha dalam katalog digital interaktif.",
+                    features: ["Kategori produk rapi", "Detail spesifikasi item", "Tampilan mobile optimal", "Update mudah"]
+                },
+                {
+                    id: "custom",
+                    name: "Website Custom Request",
+                    price: 10000,
+                    category: "khusus",
+                    icon: "sliders",
+                    popular: false,
+                    shortDesc: "Bebas request desain, tata letak, dan fitur sesuai konsep website impian Anda (Mulai Rp10.000).",
+                    features: ["100% sesuai konsep Anda", "Struktur halaman fleksibel", "Bisa tambah fitur khusus", "Harga menyesuaikan request"]
+                }
+            ]
+        };
+
+        /**
+         * ===================================================================
+         * 2. STATE APLIKASI & INISIALISASI DATABASE CLOUD
+         * ===================================================================
+         */
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "jasa-website-landing-app";
+
+        let appState = {
+            products: [...INTERNAL_CONFIG.defaultProducts],
+            addons: { ...INTERNAL_CONFIG.defaultAddons },
+            cart: [],
+            draftOrder: null,
+            orders: [],
+            isAdminAuthenticated: false,
+            clientSessionId: localStorage.getItem("jw_client_sid") || ("USR-" + Math.random().toString(36).substring(2, 10).toUpperCase())
+        };
+        localStorage.setItem("jw_client_sid", appState.clientSessionId);
+
+        async function initFirebaseBackend() {
+            try {
+                if (typeof __firebase_config === "undefined") {
+                    setupLocalFallback();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    document.getElementById("client-session-label").textContent = `ID Pelanggan: ${appState.clientSessionId}`;
+                    await seedDefaultProductsIfEmpty();
+                    subscribeRealtimeData();
+                });
+            } catch (err) {
+                console.warn("Beralih ke penyimpanan lokal:", err);
+                setupLocalFallback();
+            }
+        }
+
+        function setupLocalFallback() {
+            const localOrders = JSON.parse(localStorage.getItem("jw_orders_db") || "[]");
+            const localProds = JSON.parse(localStorage.getItem("jw_products_db") || "null");
+            if (localProds && localProds.length > 0) appState.products = localProds;
+            appState.orders = localOrders;
+            refreshAllViews();
+        }
+
+        async function seedDefaultProductsIfEmpty() {
+            if (!db || !currentUser) return;
+            try {
+                const settingsRef = doc(db, "artifacts", appId, "public", "data", "settings", "global");
+                const snap = await getDoc(settingsRef);
+                if (!snap.exists()) {
+                    await setDoc(settingsRef, {
+                        addons: INTERNAL_CONFIG.defaultAddons,
+                        seeded: true
+                    });
+                    for (const prod of INTERNAL_CONFIG.defaultProducts) {
+                        const prodRef = doc(db, "artifacts", appId, "public", "data", "products", prod.id);
+                        await setDoc(prodRef, prod);
+                    }
+                }
+            } catch (e) {
+                console.warn("Seed info:", e);
+            }
+        }
+
+        function subscribeRealtimeData() {
+            if (!db || !currentUser) return;
+
+            // Listener Katalog Produk Real-Time
+            const productsCol = collection(db, "artifacts", appId, "public", "data", "products");
+            onSnapshot(productsCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    const list = [];
+                    snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    // Urutkan sesuai urutan default jika ada
+                    const orderMap = INTERNAL_CONFIG.defaultProducts.map(p => p.id);
+                    list.sort((a, b) => {
+                        const ia = orderMap.indexOf(a.id);
+                        const ib = orderMap.indexOf(b.id);
+                        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+                    });
+                    appState.products = list;
+                }
+                refreshAllViews();
+            }, (err) => console.error("Products snapshot error:", err));
+
+            // Listener Pengaturan Addons
+            const settingsRef = doc(db, "artifacts", appId, "public", "data", "settings", "global");
+            onSnapshot(settingsRef, (docSnap) => {
+                if (docSnap.exists() && docSnap.data().addons) {
+                    appState.addons = docSnap.data().addons;
+                    updateBuilderEstimate();
+                }
+            }, (err) => console.error("Settings snapshot error:", err));
+
+            // Listener Pesanan Real-Time
+            const ordersCol = collection(db, "artifacts", appId, "public", "data", "orders");
+            onSnapshot(ordersCol, (snapshot) => {
+                const allOrders = [];
+                snapshot.forEach(d => allOrders.push({ docId: d.id, ...d.data() }));
+                allOrders.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                appState.orders = allOrders;
+                renderCustomerOrders();
+                renderAdminDashboard();
+            }, (err) => console.error("Orders snapshot error:", err));
+        }
+
+        /**
+         * ===================================================================
+         * 3. SISTEM NAVIGASI MULTI-HALAMAN (SPA ROUTING)
+         * ===================================================================
+         */
+        window.navigateTo = function (pageName) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll(".page-view").forEach(sec => sec.classList.remove("active-page"));
+
+            // Tampilkan halaman tujuan
+            const target = document.getElementById(`page-${pageName}`);
+            if (target) {
+                target.classList.add("active-page");
+            }
+
+            // Update status aktif Desktop Nav
+            document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
+                btn.classList.remove("active");
+                if (btn.dataset.nav === pageName || (pageName === "detail" && btn.dataset.nav === "produk")) {
+                    btn.classList.add("active");
+                }
+            });
+
+            // Update status aktif Mobile Bottom Nav
+            document.querySelectorAll(".bottom-nav-item").forEach(btn => {
+                btn.classList.remove("active");
+                const targetBnav = pageName === "detail" ? "produk" : pageName;
+                if (btn.dataset.bnav === targetBnav) {
+                    btn.classList.add("active");
+                }
+            });
+
+            if (pageName === "keranjang") renderCartPage();
+            if (pageName === "checkout") renderCheckoutPage();
+            if (pageName === "pesanan") renderCustomerOrders();
+            if (pageName === "admin") renderAdminDashboard();
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            lucide.createIcons();
+        };
+
+        /**
+         * ===================================================================
+         * 4. RENDER KATALOG PRODUK & DETAIL PRODUK
+         * ===================================================================
+         */
+        function formatRupiah(num) {
+            return "Rp" + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function getVisualPreviewHTML(product) {
+            return `
+                <div class="w-full h-full bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-crimson-950/40 p-3 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <div class="flex gap-1">
+                            <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
+                            <span class="w-2 h-2 rounded-full bg-zinc-600"></span>
+                            <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                        </div>
+                        <span class="text-[9px] font-mono text-zinc-500 uppercase">${product.category}</span>
+                    </div>
+                    <div class="my-auto flex flex-col items-center text-center gap-1.5">
+                        <div class="w-8 h-8 rounded-xl bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 flex items-center justify-center">
+                            <i data-lucide="${product.icon || 'layout'}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="w-20 h-1.5 bg-zinc-300 rounded"></div>
+                        <div class="w-14 h-1 bg-zinc-600 rounded"></div>
+                    </div>
+                    <div class="w-full h-2.5 rounded bg-crimson-600/80"></div>
+                </div>
+            `;
+        }
+
+        function createProductCardElement(product) {
+            const priceText = product.id === "custom" ? `Mulai ${formatRupiah(product.price)}` : formatRupiah(product.price);
+            const card = document.createElement("div");
+            card.className = "product-card rounded-2xl overflow-hidden flex flex-col justify-between";
+            card.innerHTML = `
+                <div>
+                    <div onclick="openProductDetail('${product.id}')" class="relative h-28 sm:h-36 bg-obsidian-950 border-b border-obsidian-800 overflow-hidden cursor-pointer">
+                        <div class="preview-zoom w-full h-full">
+                            ${getVisualPreviewHTML(product)}
+                        </div>
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <div class="flex items-center gap-1.5 text-crimson-500 mb-1">
+                            <i data-lucide="${product.icon || 'globe'}" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Landing Page</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xs sm:text-base text-white leading-snug line-clamp-2">${product.name}</h3>
+                        <p class="text-[11px] sm:text-xs text-zinc-400 mt-1 line-clamp-2">${product.shortDesc}</p>
+                    </div>
+                </div>
+
+                <div class="p-3 sm:p-4 pt-0 mt-auto space-y-2.5">
+                    <div class="pt-2 border-t border-obsidian-800">
+                        <span class="font-display font-extrabold text-sm sm:text-base text-white">${priceText}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                        <button type="button" onclick="openProductDetail('${product.id}')" class="btn-secondary py-2 px-2 rounded-xl text-[11px] font-bold text-zinc-200 flex items-center justify-center gap-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5 text-crimson-500"></i>
+                            <span>Detail</span>
+                        </button>
+                        <button type="button" onclick="startOrderForProduct('${product.id}')" class="btn-primary py-2 px-2 rounded-xl text-[11px] font-bold text-white flex items-center justify-center gap-1">
+                            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                            <span>Order</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderProductGrids(filter = "all") {
+            // 1. Render Produk Populer di Beranda (4 Item)
+            const popularGrid = document.getElementById("popular-products-grid");
+            if (popularGrid) {
+                popularGrid.innerHTML = "";
+                const popularList = appState.products.filter(p => p.popular).slice(0, 4);
+                popularList.forEach(p => popularGrid.appendChild(createProductCardElement(p)));
+            }
+
+            // 2. Render Semua Produk di Halaman Produk
+            const allGrid = document.getElementById("all-products-grid");
+            if (allGrid) {
+                allGrid.innerHTML = "";
+                const filtered = filter === "all" ? appState.products : appState.products.filter(p => p.category === filter);
+                filtered.forEach(p => allGrid.appendChild(createProductCardElement(p)));
+            }
+
+            lucide.createIcons();
+        }
+
+        window.openProductDetail = function (productId) {
+            const product = appState.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const priceText = product.id === "custom" ? `Mulai ${formatRupiah(product.price)}` : formatRupiah(product.price);
+            const featuresList = product.features || ["Desain modern & responsif", "Animasi interaktif", "Integrasi link & kontak"];
+
+            const container = document.getElementById("product-detail-container");
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5">
+                        <div class="h-56 sm:h-72 rounded-2xl overflow-hidden border border-obsidian-700 shadow-2xl">
+                            ${getVisualPreviewHTML(product)}
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-crimson-950 border border-crimson-800 text-xs font-bold text-crimson-400">
+                            <i data-lucide="${product.icon || 'layers'}" class="w-4 h-4"></i>
+                            <span>Paket Website Landing Page</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-white">${product.name}</h1>
+                        <p class="font-display font-extrabold text-2xl text-crimson-500">${priceText}</p>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${product.shortDesc}</p>
+
+                        <div class="bg-obsidian-950 border border-obsidian-800 rounded-2xl p-4 space-y-2.5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-white">Fitur & Spesifikasi Paket:</h3>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                                ${featuresList.map(f => `
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-500 shrink-0"></i>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+
+                        <div class="bg-obsidian-950 border border-obsidian-800 rounded-2xl p-4 text-xs text-zinc-400 space-y-1">
+                            <p class="font-bold text-zinc-200">Informasi Domain & Add-On:</p>
+                            <p>• Gratis publikasi menggunakan Vercel, Netlify, GitHub Pages, atau platform hosting gratis lainnya.</p>
+                            <p>• Opsional Domain Custom (.com / .my.id) tambahan +${formatRupiah(appState.addons.domainCustom)} (biaya setup awal; tarif domain mengikuti penyedia).</p>
+                            <p>• Opsional Payment Otomatis QRIS resmi tambahan +${formatRupiah(appState.addons.paymentOtomatis)}.</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="button" onclick="startOrderForProduct('${product.id}')" class="btn-primary px-7 py-3.5 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>Order Sekarang</span>
+                            </button>
+                            <button type="button" onclick="quickAddToCart('${product.id}')" class="btn-secondary px-6 py-3.5 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-4 h-4 text-crimson-500"></i>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            navigateTo("detail");
+        };
+
+        /**
+         * ===================================================================
+         * 5. FORMULIR PEMESANAN, KERANJANG, & CHECKOUT
+         * ===================================================================
+         */
+        function populateBuilderSelect() {
+            const select = document.getElementById("f-productId");
+            if (!select) return;
+            const prevVal = select.value;
+            select.innerHTML = "";
+            appState.products.forEach(p => {
+                const opt = document.createElement("option");
+                opt.value = p.id;
+                opt.textContent = `${p.name} — ${formatRupiah(p.price)}`;
+                select.appendChild(opt);
+            });
+            if (prevVal && appState.products.some(p => p.id === prevVal)) {
+                select.value = prevVal;
+            }
+            updateBuilderEstimate();
+        }
+
+        window.startOrderForProduct = function (productId) {
+            populateBuilderSelect();
+            document.getElementById("f-productId").value = productId;
+            updateBuilderEstimate();
+            navigateTo("pemesanan");
+        };
+
+        window.addGbInputRow = function (val = "") {
+            const container = document.getElementById("f-gb-container");
+            const idx = container.children.length + 1;
+            const row = document.createElement("div");
+            row.className = "gb-row flex items-center gap-2";
+            row.innerHTML = `
+                <span class="text-xs font-mono text-zinc-500 w-12">GB ${idx}</span>
+                <input type="url" value="${val}" placeholder="https://chat.whatsapp.com/..." class="f-gb-input w-full bg-obsidian-900 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                <button type="button" class="p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-zinc-400 hover:text-crimson-500">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+            `;
+            row.querySelector("button").addEventListener("click", () => {
+                row.remove();
+                document.querySelectorAll("#f-gb-container .gb-row").forEach((r, i) => {
+                    r.querySelector("span").textContent = `GB ${i + 1}`;
+                });
+            });
+            container.appendChild(row);
+            lucide.createIcons();
+        };
+
+        function updateBuilderEstimate() {
+            const prodId = document.getElementById("f-productId")?.value || appState.products[0]?.id;
+            const product = appState.products.find(p => p.id === prodId) || appState.products[0];
+            if (!product) return;
+
+            const domainVal = document.querySelector('input[name="f-domain"]:checked')?.value || "gratis";
+            const paymentVal = document.querySelector('input[name="f-payment"]:checked')?.value || "tidak";
+
+            const domCost = domainVal === "custom" ? Number(appState.addons.domainCustom) : 0;
+            const payCost = paymentVal === "ya" ? Number(appState.addons.paymentOtomatis) : 0;
+            const total = Number(product.price) + domCost + payCost;
+
+            document.getElementById("builder-prod-price").textContent = formatRupiah(product.price);
+            document.getElementById("builder-dom-price").textContent = domCost > 0 ? `+${formatRupiah(domCost)}` : "Rp0";
+            document.getElementById("builder-pay-price").textContent = payCost > 0 ? `+${formatRupiah(payCost)}` : "Rp0";
+            document.getElementById("builder-total-price").textContent = formatRupiah(total);
+        }
+
+        function collectBuilderFormData(requireValidation = true) {
+            const nameEl = document.getElementById("f-customerName");
+            const storeEl = document.getElementById("f-storeName");
+            const waEl = document.getElementById("f-customerWa");
+
+            document.querySelectorAll(".err-text").forEach(e => e.classList.add("hidden"));
+
+            if (requireValidation) {
+                let valid = true;
+                if (!nameEl.value.trim()) {
+                    nameEl.nextElementSibling.classList.remove("hidden");
+                    valid = false;
+                }
+                if (!storeEl.value.trim()) {
+                    storeEl.nextElementSibling.classList.remove("hidden");
+                    valid = false;
+                }
+                if (waEl.value.replace(/\D/g, "").length < 9) {
+                    waEl.nextElementSibling.classList.remove("hidden");
+                    valid = false;
+                }
+                if (!valid) {
+                    showToast("Lengkapi Data", "Mohon isi nama lengkap, nama store, dan nomor WhatsApp.");
+                    return null;
+                }
+            }
+
+            const prodId = document.getElementById("f-productId").value;
+            const product = appState.products.find(p => p.id === prodId) || appState.products[0];
+            const domainVal = document.querySelector('input[name="f-domain"]:checked').value;
+            const paymentVal = document.querySelector('input[name="f-payment"]:checked').value;
+
+            const domCost = domainVal === "custom" ? Number(appState.addons.domainCustom) : 0;
+            const payCost = paymentVal === "ya" ? Number(appState.addons.paymentOtomatis) : 0;
+            const total = Number(product.price) + domCost + payCost;
+
+            const gbLinks = Array.from(document.querySelectorAll(".f-gb-input")).map(i => i.value.trim());
+
+            return {
+                id: "ITEM-" + Date.now(),
+                customerName: nameEl.value.trim() || "Pelanggan",
+                storeName: storeEl.value.trim() || "Website Baru",
+                productId: product.id,
+                productName: product.name,
+                productPrice: Number(product.price),
+                domainOption: domainVal,
+                domainCost: domCost,
+                paymentOption: paymentVal,
+                paymentCost: payCost,
+                totalPrice: total,
+                gbLinks: gbLinks,
+                customerWa: waEl.value.trim(),
+                instagram: document.getElementById("f-ig").value.trim() || "-",
+                tiktok: document.getElementById("f-tiktok").value.trim() || "-",
+                facebook: document.getElementById("f-fb").value.trim() || "-",
+                otherSocial: document.getElementById("f-otherSocial").value.trim() || "-",
+                notes: document.getElementById("f-notes").value.trim() || "-"
+            };
+        }
+
+        // Keranjang Functions
+        function syncCartBadges() {
+            const count = appState.cart.length;
+            document.getElementById("top-cart-badge").textContent = count;
+            document.getElementById("bottom-cart-badge").textContent = count;
+            localStorage.setItem("jw_cart_items", JSON.stringify(appState.cart));
+        }
+
+        window.quickAddToCart = function (productId) {
+            const product = appState.products.find(p => p.id === productId);
+            if (!product) return;
+
+            appState.cart.push({
+                id: "CART-" + Date.now(),
+                customerName: "",
+                storeName: "",
+                productId: product.id,
+                productName: product.name,
+                productPrice: Number(product.price),
+                domainOption: "gratis",
+                domainCost: 0,
+                paymentOption: "tidak",
+                paymentCost: 0,
+                totalPrice: Number(product.price),
+                gbLinks: ["", "", ""],
+                customerWa: "",
+                instagram: "-",
+                tiktok: "-",
+                facebook: "-",
+                otherSocial: "-",
+                notes: "-"
+            });
+            syncCartBadges();
+            showToast("Masuk Keranjang", `${product.name} ditambahkan ke keranjang.`);
+        };
+
+        window.addBuilderToCartOnly = function () {
+            const data = collectBuilderFormData(false);
+            if (!data) return;
+            appState.cart.push(data);
+            syncCartBadges();
+            showToast("Disimpan ke Keranjang", `${data.productName} tersimpan di keranjang.`);
+            navigateTo("keranjang");
+        };
+
+        window.updateCartItemAddon = function (index, field, value) {
+            const item = appState.cart[index];
+            if (!item) return;
+
+            if (field === "domain") {
+                item.domainOption = value;
+                item.domainCost = value === "custom" ? Number(appState.addons.domainCustom) : 0;
+            } else if (field === "payment") {
+                item.paymentOption = value;
+                item.paymentCost = value === "ya" ? Number(appState.addons.paymentOtomatis) : 0;
+            }
+            item.totalPrice = Number(item.productPrice) + Number(item.domainCost) + Number(item.paymentCost);
+            syncCartBadges();
+            renderCartPage();
+        };
+
+        window.removeCartItem = function (index) {
+            appState.cart.splice(index, 1);
+            syncCartBadges();
+            renderCartPage();
+            showToast("Item Dihapus", "Produk dihapus dari keranjang.");
+        };
+
+        function renderCartPage() {
+            const listEl = document.getElementById("cart-items-list");
+            const breakdownEl = document.getElementById("cart-breakdown");
+            const grandTotalEl = document.getElementById("cart-grand-total");
+
+            if (appState.cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-8 text-center space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-obsidian-800 text-zinc-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Keranjang Masih Kosong</h3>
+                        <p class="text-xs text-zinc-400">Pilih paket website landing page dari katalog kami untuk mulai memesan.</p>
+                        <button type="button" onclick="navigateTo('produk')" class="btn-primary px-6 py-3 rounded-xl text-xs font-bold text-white">
+                            Lihat Katalog Produk
+                        </button>
+                    </div>
+                `;
+                breakdownEl.innerHTML = `<p class="text-zinc-500">Belum ada item dipilih.</p>`;
+                grandTotalEl.textContent = "Rp0";
+                lucide.createIcons();
+                return;
+            }
+
+            let grandTotal = 0;
+            listEl.innerHTML = "";
+            breakdownEl.innerHTML = "";
+
+            appState.cart.forEach((item, idx) => {
+                grandTotal += item.totalPrice;
+
+                const card = document.createElement("div");
+                card.className = "glass-panel rounded-2xl p-5 border border-obsidian-700 space-y-4";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-crimson-500">Paket Website</span>
+                            <h4 class="font-display font-bold text-base text-white">${item.productName}</h4>
+                            <p class="text-xs text-zinc-400 font-mono mt-0.5">Harga Dasar: ${formatRupiah(item.productPrice)}</p>
+                        </div>
+                        <button type="button" onclick="removeCartItem(${idx})" class="p-2 rounded-xl bg-obsidian-950 border border-obsidian-800 text-zinc-400 hover:text-crimson-500">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-obsidian-800 text-xs">
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Pilihan Domain</label>
+                            <select onchange="updateCartItemAddon(${idx}, 'domain', this.value)" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 text-white">
+                                <option value="gratis" ${item.domainOption === "gratis" ? "selected" : ""}>Domain Gratis (Rp0)</option>
+                                <option value="custom" ${item.domainOption === "custom" ? "selected" : ""}>Domain Custom (+${formatRupiah(appState.addons.domainCustom)})</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Payment Otomatis QRIS</label>
+                            <select onchange="updateCartItemAddon(${idx}, 'payment', this.value)" class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 text-white">
+                                <option value="tidak" ${item.paymentOption === "tidak" ? "selected" : ""}>Tidak (Rp0)</option>
+                                <option value="ya" ${item.paymentOption === "ya" ? "selected" : ""}>Ya, QRIS Otomatis (+${formatRupiah(appState.addons.paymentOtomatis)})</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2 border-t border-obsidian-800">
+                        <span class="text-xs text-zinc-400">Subtotal Item:</span>
+                        <span class="font-display font-extrabold text-base text-crimson-500">${formatRupiah(item.totalPrice)}</span>
+                    </div>
+                `;
+                listEl.appendChild(card);
+
+                breakdownEl.innerHTML += `
+                    <div class="flex justify-between">
+                        <span>${item.productName}</span>
+                        <span class="font-mono font-bold text-white">${formatRupiah(item.totalPrice)}</span>
+                    </div>
+                `;
+            });
+
+            grandTotalEl.textContent = formatRupiah(grandTotal);
+            lucide.createIcons();
+        }
+
+        window.proceedCartToCheckout = function () {
+            if (appState.cart.length === 0) {
+                showToast("Keranjang Kosong", "Tambahkan produk terlebih dahulu.");
+                return;
+            }
+            const firstItem = appState.cart[0];
+            // Jika data pelanggan belum diisi, arahkan ke formulir pemesanan dengan produk & opsi dari keranjang
+            if (!firstItem.customerName || !firstItem.customerWa) {
+                populateBuilderSelect();
+                document.getElementById("f-productId").value = firstItem.productId;
+                document.querySelector(`input[name="f-domain"][value="${firstItem.domainOption}"]`).checked = true;
+                document.querySelector(`input[name="f-payment"][value="${firstItem.paymentOption}"]`).checked = true;
+                updateBuilderEstimate();
+                showToast("Lengkapi Data", "Silakan isi data pelanggan dan link pada formulir pemesanan.");
+                navigateTo("pemesanan");
+                return;
+            }
+            appState.draftOrder = firstItem;
+            navigateTo("checkout");
+        };
+
+        function renderCheckoutPage() {
+            const order = appState.draftOrder;
+            const custBox = document.getElementById("checkout-customer-details");
+            const priceBox = document.getElementById("checkout-price-details");
+
+            if (!order) {
+                custBox.innerHTML = `<p class="text-zinc-400">Belum ada data pemesanan. Silakan isi formulir pemesanan terlebih dahulu.</p>`;
+                priceBox.innerHTML = "";
+                return;
+            }
+
+            const gb1 = order.gbLinks[0] || "-";
+            const gb2 = order.gbLinks[1] || "-";
+            const gb3 = order.gbLinks[2] || "-";
+            const extraGb = order.gbLinks.slice(3).filter(l => l.trim() !== "");
+
+            custBox.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                        <span class="text-[11px] text-zinc-500 block">Nama Lengkap</span>
+                        <span class="font-bold text-white">${order.customerName}</span>
+                    </div>
+                    <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                        <span class="text-[11px] text-zinc-500 block">Nama Store / Website</span>
+                        <span class="font-bold text-white">${order.storeName}</span>
+                    </div>
+                    <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                        <span class="text-[11px] text-zinc-500 block">Nomor WhatsApp</span>
+                        <span class="font-bold text-white">${order.customerWa}</span>
+                    </div>
+                    <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                        <span class="text-[11px] text-zinc-500 block">Produk Website</span>
+                        <span class="font-bold text-crimson-500">${order.productName}</span>
+                    </div>
+                </div>
+
+                <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800 space-y-1.5 text-xs">
+                    <p class="font-bold text-zinc-300">Tautan Grup WhatsApp GB:</p>
+                    <p class="text-zinc-400">• Link GB 1: <span class="text-zinc-200">${gb1}</span></p>
+                    <p class="text-zinc-400">• Link GB 2: <span class="text-zinc-200">${gb2}</span></p>
+                    <p class="text-zinc-400">• Link GB 3: <span class="text-zinc-200">${gb3}</span></p>
+                    ${extraGb.map((l, i) => `<p class="text-zinc-400">• Link GB ${i + 4}: <span class="text-zinc-200">${l}</span></p>`).join("")}
+                </div>
+
+                <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800 space-y-1.5 text-xs">
+                    <p class="font-bold text-zinc-300">Sosial Media & Catatan:</p>
+                    <p class="text-zinc-400">• Instagram: <span class="text-zinc-200">${order.instagram}</span></p>
+                    <p class="text-zinc-400">• TikTok: <span class="text-zinc-200">${order.tiktok}</span></p>
+                    <p class="text-zinc-400">• Facebook: <span class="text-zinc-200">${order.facebook}</span></p>
+                    <p class="text-zinc-400">• Lainnya: <span class="text-zinc-200">${order.otherSocial}</span></p>
+                    <p class="text-zinc-400 pt-1">• Catatan Request: <span class="text-zinc-200">${order.notes}</span></p>
+                </div>
+            `;
+
+            priceBox.innerHTML = `
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">Produk (${order.productName})</span>
+                    <span class="font-mono font-bold text-white">${formatRupiah(order.productPrice)}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">Domain (${order.domainOption === "custom" ? "Custom" : "Gratis"})</span>
+                    <span class="font-mono font-bold text-zinc-200">${order.domainCost > 0 ? `+${formatRupiah(order.domainCost)}` : "Rp0"}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">Payment Otomatis QRIS</span>
+                    <span class="font-mono font-bold text-zinc-200">${order.paymentCost > 0 ? `+${formatRupiah(order.paymentCost)}` : "Rp0"}</span>
+                </div>
+                <div class="pt-3 border-t border-obsidian-800 flex justify-between items-center">
+                    <span class="font-bold text-white">Total Pembayaran</span>
+                    <span class="font-display font-extrabold text-2xl text-crimson-500">${formatRupiah(order.totalPrice)}</span>
+                </div>
+            `;
+        }
+
+        /**
+         * ===================================================================
+         * 6. KONFIRMASI PESANAN -> SIMPAN DATABASE & KIRIM KE WHATSAPP ADMIN
+         * ===================================================================
+         */
+        window.confirmAndSendOrder = async function () {
+            const order = appState.draftOrder;
+            if (!order) {
+                showToast("Data Kosong", "Silakan isi formulir pemesanan terlebih dahulu.");
+                navigateTo("pemesanan");
+                return;
+            }
+
+            const orderCode = "ORD-" + Date.now().toString().slice(-6);
+            const nowDate = new Date().toLocaleDateString("id-ID", {
+                day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+            });
+
+            const newOrderRecord = {
+                orderCode: orderCode,
+                clientSessionId: appState.clientSessionId,
+                createdAt: nowDate,
+                createdAtMs: Date.now(),
+                status: "Menunggu Konfirmasi",
+                ...order
+            };
+
+            // Simpan ke Database (Firestore + Local Fallback)
+            try {
+                if (db && currentUser) {
+                    const ordersCol = collection(db, "artifacts", appId, "public", "data", "orders");
+                    await addDoc(ordersCol, newOrderRecord);
+                } else {
+                    const existing = JSON.parse(localStorage.getItem("jw_orders_db") || "[]");
+                    existing.unshift(newOrderRecord);
+                    localStorage.setItem("jw_orders_db", JSON.stringify(existing));
+                    appState.orders = existing;
+                }
+            } catch (err) {
+                console.error("Gagal menyimpan pesanan ke database:", err);
+            }
+
+            // Format Pesan WhatsApp Sesuai Instruksi
+            const gb1 = order.gbLinks[0] || "-";
+            const gb2 = order.gbLinks[1] || "-";
+            const gb3 = order.gbLinks[2] || "-";
+            const extraGbLines = order.gbLinks.slice(3)
+                .filter(l => l.trim() !== "")
+                .map((l, i) => `Link GB ${i + 4}: ${l}`)
+                .join("\n");
+
+            const domainLabel = order.domainOption === "custom"
+                ? `Domain Custom (+${formatRupiah(order.domainCost)})`
+                : "Domain Gratis (Vercel/Netlify/GitHub Pages)";
+
+            const paymentLabel = order.paymentOption === "ya"
+                ? `Ya, QRIS Otomatis (+${formatRupiah(order.paymentCost)})`
+                : "Tidak";
+
+            const waText =
+`ORDER WEBSITE BARU
+
+Nama: ${order.customerName}
+Nama Store: ${order.storeName}
+Produk: ${order.productName}
+Harga Produk: ${formatRupiah(order.productPrice)}
+Domain: ${domainLabel}
+Payment Otomatis: ${paymentLabel}
+Link GB 1: ${gb1}
+Link GB 2: ${gb2}
+Link GB 3: ${gb3}${extraGbLines ? "\n" + extraGbLines : ""}
+Nomor Pelanggan: ${order.customerWa}
+Instagram: ${order.instagram}
+TikTok: ${order.tiktok}
+Facebook: ${order.facebook}
+Sosial Media Lainnya: ${order.otherSocial}
+Catatan: ${order.notes}
+Total Harga: ${formatRupiah(order.totalPrice)}`;
+
+            // Kosongkan item terkait di keranjang
+            appState.cart = [];
+            syncCartBadges();
+
+            // Redirect ke WhatsApp Admin menggunakan nomor tersembunyi di konfigurasi
+            const waUrl = `https://wa.me/${INTERNAL_CONFIG.adminGatewayTarget}?text=${encodeURIComponent(waText)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+
+            showToast("Pesanan Terkirim", `Order ${orderCode} berhasil dicatat & diteruskan.`);
+            navigateTo("pesanan");
+        };
+
+        window.sendConsultationToAdmin = function () {
+            const name = document.getElementById("contact-name").value.trim() || "Calon Pelanggan";
+            const msg = document.getElementById("contact-msg").value.trim();
+            if (!msg) {
+                showToast("Isi Pertanyaan", "Tuliskan pesan konsultasi Anda terlebih dahulu.");
+                return;
+            }
+            const text = `KONSULTASI WEBSITE\n\nNama: ${name}\nPertanyaan: ${msg}`;
+            const waUrl = `https://wa.me/${INTERNAL_CONFIG.adminGatewayTarget}?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        };
+
+        /**
+         * ===================================================================
+         * 7. HALAMAN PESANAN PELANGGAN
+         * ===================================================================
+         */
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case "Menunggu Konfirmasi": return "bg-zinc-800 text-zinc-200 border-zinc-700";
+                case "Sedang Dikerjakan": return "bg-crimson-950 text-crimson-400 border-crimson-800";
+                case "Proses Revisi": return "bg-amber-950/60 text-amber-300 border-amber-800/60";
+                case "Selesai": return "bg-zinc-800 text-white border-crimson-600";
+                case "Dipublikasikan": return "bg-crimson-600 text-white border-crimson-500";
+                default: return "bg-zinc-800 text-zinc-300 border-zinc-700";
+            }
+        }
+
+        function renderCustomerOrders() {
+            const container = document.getElementById("customer-orders-list");
+            if (!container) return;
+
+            const myOrders = appState.orders.filter(o => o.clientSessionId === appState.clientSessionId);
+
+            if (myOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-8 text-center space-y-3">
+                        <i data-lucide="clipboard-list" class="w-8 h-8 text-zinc-500 mx-auto"></i>
+                        <h3 class="font-display font-bold text-lg text-white">Belum Ada Riwayat Pesanan</h3>
+                        <p class="text-xs text-zinc-400">Pesanan yang Anda konfirmasi akan muncul di halaman ini beserta status pengerjaannya.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = myOrders.map(ord => `
+                <div class="glass-panel rounded-2xl p-5 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-mono font-bold text-crimson-500">${ord.orderCode || "ORD"}</span>
+                            <span class="text-[11px] text-zinc-500">• ${ord.createdAt}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white">${ord.productName} — ${ord.storeName}</h3>
+                        <p class="text-xs text-zinc-400">
+                            Domain: ${ord.domainOption === "custom" ? "Custom" : "Gratis"} • QRIS Otomatis: ${ord.paymentOption === "ya" ? "Ya" : "Tidak"}
+                        </p>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 border-obsidian-800 pt-3 sm:pt-0">
+                        <span class="font-display font-extrabold text-base text-white">${formatRupiah(ord.totalPrice)}</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${getStatusBadgeClass(ord.status)}">
+                            ${ord.status}
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        /**
+         * ===================================================================
+         * 8. DASHBOARD ADMIN TERPROTEKSI
+         * ===================================================================
+         */
+        window.logoutAdmin = function () {
+            appState.isAdminAuthenticated = false;
+            sessionStorage.removeItem("jw_admin_auth");
+            renderAdminDashboard();
+            showToast("Logout Berhasil", "Anda telah keluar dari panel admin.");
+        };
+
+        window.switchAdminTab = function (tab) {
+            ["orders", "products", "addons"].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add("hidden");
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove("bg-crimson-600", "text-white");
+                btn.classList.add("bg-obsidian-850", "text-zinc-300", "border", "border-obsidian-700");
+            });
+            document.getElementById(`admin-tab-${tab}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`tab-btn-${tab}`);
+            activeBtn.classList.add("bg-crimson-600", "text-white");
+            activeBtn.classList.remove("bg-obsidian-850", "text-zinc-300", "border", "border-obsidian-700");
+        };
+
+        window.adminUpdateOrderStatus = async function (docId, orderCode, newStatus) {
+            try {
+                if (db && currentUser && docId) {
+                    const orderRef = doc(db, "artifacts", appId, "public", "data", "orders", docId);
+                    await updateDoc(orderRef, { status: newStatus });
+                } else {
+                    const idx = appState.orders.findIndex(o => o.orderCode === orderCode);
+                    if (idx !== -1) {
+                        appState.orders[idx].status = newStatus;
+                        localStorage.setItem("jw_orders_db", JSON.stringify(appState.orders));
+                        renderAdminDashboard();
+                        renderCustomerOrders();
+                    }
+                }
+                showToast("Status Diperbarui", `Order ${orderCode} diubah menjadi: ${newStatus}`);
+            } catch (err) {
+                console.error("Gagal update status:", err);
+            }
+        };
+
+        window.adminUpdateProductPrice = async function (prodId) {
+            const input = document.getElementById(`edit-price-${prodId}`);
+            const newPrice = Number(input.value);
+            if (!newPrice || newPrice < 1000) return;
+
+            try {
+                if (db && currentUser) {
+                    const prodRef = doc(db, "artifacts", appId, "public", "data", "products", prodId);
+                    await updateDoc(prodRef, { price: newPrice });
+                } else {
+                    const p = appState.products.find(x => x.id === prodId);
+                    if (p) p.price = newPrice;
+                    localStorage.setItem("jw_products_db", JSON.stringify(appState.products));
+                    refreshAllViews();
+                }
+                showToast("Harga Diperbarui", `Harga produk berhasil diperbarui menjadi ${formatRupiah(newPrice)}.`);
+            } catch (err) {
+                console.error("Update harga error:", err);
+            }
+        };
+
+        window.adminDeleteProduct = async function (prodId) {
+            try {
+                if (db && currentUser) {
+                    const prodRef = doc(db, "artifacts", appId, "public", "data", "products", prodId);
+                    await deleteDoc(prodRef);
+                } else {
+                    appState.products = appState.products.filter(x => x.id !== prodId);
+                    localStorage.setItem("jw_products_db", JSON.stringify(appState.products));
+                    refreshAllViews();
+                }
+                showToast("Produk Dihapus", "Produk telah dihapus dari katalog.");
+            } catch (err) {
+                console.error("Hapus produk error:", err);
+            }
+        };
+
+        window.saveAddonSettings = async function () {
+            const domPrice = Number(document.getElementById("addon-domain-input").value) || 20000;
+            const payPrice = Number(document.getElementById("addon-payment-input").value) || 35000;
+            appState.addons = { domainCustom: domPrice, paymentOtomatis: payPrice };
+
+            try {
+                if (db && currentUser) {
+                    const settingsRef = doc(db, "artifacts", appId, "public", "data", "settings", "global");
+                    await setDoc(settingsRef, { addons: appState.addons }, { merge: true });
+                }
+                updateBuilderEstimate();
+                showToast("Pengaturan Disimpan", "Tarif layanan tambahan diperbarui.");
+            } catch (err) {
+                console.error("Save addons error:", err);
+            }
+        };
+
+        function renderAdminDashboard() {
+            const loginBox = document.getElementById("admin-login-box");
+            const dashBox = document.getElementById("admin-dashboard-content");
+            if (!loginBox || !dashBox) return;
+
+            if (!appState.isAdminAuthenticated) {
+                loginBox.classList.remove("hidden");
+                dashBox.classList.add("hidden");
+                return;
+            }
+
+            loginBox.classList.add("hidden");
+            dashBox.classList.remove("hidden");
+
+            // Statistik
+            const totalOrders = appState.orders.length;
+            const pendingOrders = appState.orders.filter(o => o.status === "Menunggu Konfirmasi").length;
+            const doneOrders = appState.orders.filter(o => o.status === "Selesai" || o.status === "Dipublikasikan").length;
+            const revenue = appState.orders.reduce((sum, o) => sum + Number(o.totalPrice || 0), 0);
+
+            document.getElementById("stat-total-orders").textContent = totalOrders;
+            document.getElementById("stat-pending-orders").textContent = pendingOrders;
+            document.getElementById("stat-done-orders").textContent = doneOrders;
+            document.getElementById("stat-revenue").textContent = formatRupiah(revenue);
+
+            // Daftar Semua Pesanan
+            const ordersList = document.getElementById("admin-orders-list");
+            if (appState.orders.length === 0) {
+                ordersList.innerHTML = `<div class="glass-panel rounded-2xl p-6 text-xs text-zinc-400">Belum ada pesanan pelanggan masuk.</div>`;
+            } else {
+                const statusOptions = ["Menunggu Konfirmasi", "Sedang Dikerjakan", "Proses Revisi", "Selesai", "Dipublikasikan"];
+                ordersList.innerHTML = appState.orders.map(ord => `
+                    <div class="glass-panel rounded-2xl p-5 border border-obsidian-700 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-obsidian-800 pb-3">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-crimson-500">${ord.orderCode}</span>
+                                <span class="text-xs text-zinc-400 ml-2">${ord.createdAt}</span>
+                                <h4 class="font-display font-bold text-base text-white mt-0.5">${ord.customerName} — ${ord.storeName}</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select onchange="adminUpdateOrderStatus('${ord.docId || ""}', '${ord.orderCode}', this.value)" class="bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                                    ${statusOptions.map(st => `<option value="${st}" ${ord.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                                <span class="text-zinc-500 block">Paket & Total</span>
+                                <span class="font-bold text-white block">${ord.productName}</span>
+                                <span class="font-mono font-bold text-crimson-500">${formatRupiah(ord.totalPrice)}</span>
+                            </div>
+                            <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                                <span class="text-zinc-500 block">Kontak & Sosmed</span>
+                                <span class="text-white block">WA: ${ord.customerWa}</span>
+                                <span class="text-zinc-400 block truncate">IG: ${ord.instagram} | TT: ${ord.tiktok}</span>
+                            </div>
+                            <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                                <span class="text-zinc-500 block">Link Grup WA GB</span>
+                                <span class="text-zinc-300 block truncate">${(ord.gbLinks || []).filter(Boolean).join(", ") || "Tidak ada"}</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400 bg-obsidian-950 px-3 py-2 rounded-xl border border-obsidian-800">
+                            <strong class="text-zinc-200">Catatan:</strong> ${ord.notes || "-"}
+                        </p>
+                    </div>
+                `).join("");
+            }
+
+            // Daftar Produk Admin
+            const prodList = document.getElementById("admin-products-list");
+            prodList.innerHTML = appState.products.map(p => `
+                <div class="glass-panel rounded-2xl p-4 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-crimson-500">${p.category}</span>
+                        <h4 class="font-bold text-sm text-white">${p.name}</h4>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="edit-price-${p.id}" value="${p.price}" class="w-28 bg-obsidian-950 border border-obsidian-700 rounded-xl px-3 py-1.5 text-xs font-mono text-white">
+                        <button type="button" onclick="adminUpdateProductPrice('${p.id}')" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold text-white">Simpan Harga</button>
+                        <button type="button" onclick="adminDeleteProduct('${p.id}')" class="p-2 rounded-xl bg-obsidian-950 border border-obsidian-800 text-zinc-400 hover:text-crimson-500">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Addons input
+            document.getElementById("addon-domain-input").value = appState.addons.domainCustom;
+            document.getElementById("addon-payment-input").value = appState.addons.paymentOtomatis;
+
+            lucide.createIcons();
+        }
+
+        function refreshAllViews() {
+            renderProductGrids("all");
+            populateBuilderSelect();
+            renderCustomerOrders();
+            renderAdminDashboard();
+        }
+
+        /**
+         * ===================================================================
+         * 9. TOAST NOTIFIKASI & BACKGROUND 3D THREE.JS
+         * ===================================================================
+         */
+        let toastTimer;
+        window.showToast = function (title, msg) {
+            const el = document.getElementById("toast-notification");
+            document.getElementById("toast-title").textContent = title;
+            document.getElementById("toast-message").textContent = msg;
+            el.classList.remove("translate-x-full", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add("translate-x-full", "opacity-0");
+            }, 3200);
+        };
+
+        function initThreeScene() {
+            const canvas = document.getElementById("bg-canvas");
+            if (!canvas || typeof THREE === "undefined") return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 26;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const knot = new THREE.Mesh(
+                new THREE.TorusKnotGeometry(8, 2, 80, 12),
+                new THREE.MeshBasicMaterial({ color: 0x991B1B, wireframe: true, transparent: true, opacity: 0.14 })
+            );
+            knot.position.set(8, 2, -6);
+            scene.add(knot);
+
+            const particleCount = 140;
+            const pos = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i++) pos[i] = (Math.random() - 0.5) * 60;
+            const pGeo = new THREE.BufferGeometry();
+            pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+            const particles = new THREE.Points(
+                pGeo,
+                new THREE.PointsMaterial({ color: 0xDC2626, size: 0.2, transparent: true, opacity: 0.45 })
+            );
+            scene.add(particles);
+
+            window.addEventListener("resize", () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            function loop() {
+                requestAnimationFrame(loop);
+                knot.rotation.x += 0.0018;
+                knot.rotation.y += 0.0022;
+                particles.rotation.y += 0.0008;
+                renderer.render(scene, camera);
+            }
+            loop();
+        }
+
+        /**
+         * ===================================================================
+         * 10. EVENT LISTENERS & WINDOW ONLOAD
+         * ===================================================================
+         */
+        window.onload = function () {
+            setTimeout(() => {
+                document.getElementById("intro-loader")?.classList.add("hidden-loader");
+            }, 850);
+
+            document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+            // Muat Keranjang dari LocalStorage
+            try {
+                const savedCart = JSON.parse(localStorage.getItem("jw_cart_items") || "[]");
+                appState.cart = savedCart;
+                syncCartBadges();
+            } catch (e) {}
+
+            // Cek Sesi Login Admin
+            if (sessionStorage.getItem("jw_admin_auth") === "true") {
+                appState.isAdminAuthenticated = true;
+            }
+
+            // Filter Kategori Produk
+            document.querySelectorAll(".prod-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".prod-filter-btn").forEach(b => {
+                        b.classList.remove("bg-crimson-600", "text-white");
+                        b.classList.add("bg-obsidian-850", "text-zinc-300", "border", "border-obsidian-700");
+                    });
+                    btn.classList.add("bg-crimson-600", "text-white");
+                    btn.classList.remove("bg-obsidian-850", "text-zinc-300", "border", "border-obsidian-700");
+                    renderProductGrids(btn.dataset.filter);
+                });
+            });
+
+            // Builder Form Listeners
+            document.getElementById("f-productId").addEventListener("change", updateBuilderEstimate);
+            document.querySelectorAll('input[name="f-domain"]').forEach(r => r.addEventListener("change", updateBuilderEstimate));
+            document.querySelectorAll('input[name="f-payment"]').forEach(r => r.addEventListener("change", updateBuilderEstimate));
+
+            document.getElementById("order-builder-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const data = collectBuilderFormData(true);
+                if (!data) return;
+                appState.draftOrder = data;
+                navigateTo("checkout");
+            });
+
+            // Admin Login Form
+            document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = document.getElementById("admin-email").value.trim();
+                const pass = document.getElementById("admin-password").value;
+                const errEl = document.getElementById("admin-login-error");
+
+                if (email === INTERNAL_CONFIG.adminCredentials.email && pass === INTERNAL_CONFIG.adminCredentials.pass) {
+                    appState.isAdminAuthenticated = true;
+                    sessionStorage.setItem("jw_admin_auth", "true");
+                    errEl.classList.add("hidden");
+                    renderAdminDashboard();
+                    showToast("Login Berhasil", "Selamat datang di Dashboard Admin.");
+                } else {
+                    errEl.classList.remove("hidden");
+                }
+            });
+
+            // Admin Tambah Produk Baru
+            document.getElementById("admin-add-product-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const name = document.getElementById("new-prod-name").value.trim();
+                const price = Number(document.getElementById("new-prod-price").value);
+                const category = document.getElementById("new-prod-cat").value;
+                if (!name || !price) return;
+
+                const newId = "prod-" + Date.now();
+                const newProd = {
+                    id: newId,
+                    name,
+                    price,
+                    category,
+                    icon: "globe",
+                    popular: false,
+                    shortDesc: "Paket website landing page profesional siap pakai dan responsif.",
+                    features: ["Desain modern & responsif", "Animasi interaktif", "Integrasi kontak & sosmed"]
+                };
+
+                try {
+                    if (db && currentUser) {
+                        await setDoc(doc(db, "artifacts", appId, "public", "data", "products", newId), newProd);
+                    } else {
+                        appState.products.push(newProd);
+                        localStorage.setItem("jw_products_db", JSON.stringify(appState.products));
+                        refreshAllViews();
+                    }
+                    e.target.reset();
+                    showToast("Produk Ditambahkan", `${name} berhasil ditambahkan ke katalog.`);
+                } catch (err) {
+                    console.error("Add product error:", err);
+                }
+            });
+
+            refreshAllViews();
+            initThreeScene();
+            lucide.createIcons();
+            initFirebaseBackend();
+        };
+    </script>
+</body>
+</html>
+</html>
+```
